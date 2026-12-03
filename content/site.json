@@ -5,8 +5,8 @@
   },
   "hero": {
     "eyebrow": "Independent creative & digital agency",
-    "title": "Creative thinking. Crazy execution.",
-    "description": "We help ambitious businesses build stronger brands, meaningful digital experiences, and sustainable growth.\n\nThis is awesome",
+    "title": "Creative thinking. Strategic execution.",
+    "description": "We help ambitious businesses build stronger brands, meaningful digital experiences, and sustainable growth.\n",
     "button": "Start a conversation"
   },
   "approach": {
@@ -35,13 +35,13 @@
     "groups": [
       {
         "label": "BRAND & CREATIVE stuff",
-        "heading": "Make it recognizable. and cool",
+        "heading": "Make it recognizable.",
         "items": [
           {
             "title": "Branding & Visual Identity",
-            "description": "Branding is more than a logo. It is the foundation of how your business presents itself, communicates, and is remembered. yes",
+            "description": "Branding is more than a logo. It is the foundation of how your business presents itself, communicates, and is remembered. ",
             "bullets": [
-              "Brand strategy yeah",
+              "Brand strategy ",
               "Logo & identity",
               "Brand guidelines",
               "Brand evolution"
