@@ -1,0 +1,149 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: site_content
+    label: Website content
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: seo
+        label: SEO settings
+        type: object
+        fields:
+          - name: title
+            label: Browser title
+            type: string
+          - name: description
+            label: Meta description
+            type: text
+      - name: hero
+        label: Homepage hero
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small heading
+            type: string
+          - name: title
+            label: Main headline
+            type: string
+          - name: description
+            label: Supporting text
+            type: text
+          - name: button
+            label: Button text
+            type: string
+      - name: approach
+        label: Approach
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: principles
+            label: Principles
+            type: object
+            list: true
+            fields:
+              - name: title
+                type: string
+              - name: description
+                type: text
+      - name: services
+        label: Services
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: groups
+            label: Service groups
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Group label
+                type: string
+              - name: heading
+                label: Group headline
+                type: string
+              - name: items
+                label: Services in this group
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    type: string
+                  - name: description
+                    type: text
+                  - name: bullets
+                    label: Service details
+                    type: string
+                    list: true
+          - name: closing
+            label: Closing statement
+            type: text
+          - name: button
+            label: Button text
+            type: string
+      - name: process
+        label: Process
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: steps
+            label: Process steps
+            type: object
+            list: true
+            fields:
+              - name: title
+                type: string
+              - name: description
+                type: text
+      - name: audience
+        label: Who we serve
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: points
+            label: Audience statements
+            type: string
+            list: true
+      - name: contact
+        label: Contact section
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: email
+            label: Contact email
+            type: string
+          - name: button
+            label: Form button text
+            type: string
+
+settings:
+  content:
+    merge: true

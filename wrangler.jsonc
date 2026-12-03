@@ -1,0 +1,10 @@
+
+{
+  "name": "5loaves-website",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "."
+  },
+  "preview_urls": true,
+  "previews": {}
+}
