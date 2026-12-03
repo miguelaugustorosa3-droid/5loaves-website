@@ -1,0 +1,160 @@
+{
+  "seo": {
+    "title": "5Loaves Digital | Creative thinking. Strategic execution.",
+    "description": "5Loaves Digital is an independent creative and digital agency helping ambitious businesses build stronger brands, meaningful digital experiences, and sustainable growth."
+  },
+  "hero": {
+    "eyebrow": "Independent creative & digital agency",
+    "title": "Creative thinking. Strategic execution.",
+    "description": "We help ambitious businesses build stronger brands, meaningful digital experiences, and sustainable growth.",
+    "button": "Start a conversation"
+  },
+  "approach": {
+    "eyebrow": "How we think",
+    "title": "Great work starts with intention.",
+    "description": "Your business already has customers, momentum, and a story worth telling. Our role is to make sure your brand and digital presence reflect that quality, and then to keep building on it.",
+    "principles": [
+      {
+        "title": "Purposeful Creativity",
+        "description": "Creative decisions should have intention. Design should communicate, solve problems, and create meaningful experiences."
+      },
+      {
+        "title": "Strategic Thinking",
+        "description": "Every project considers the bigger picture: your business objectives, your audience, and the outcome you want."
+      },
+      {
+        "title": "Thoughtful Execution",
+        "description": "Good ideas need excellent execution. We value consistency, attention to detail, and quality at every stage."
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Six capabilities. One cohesive strategy.",
+    "description": "Branding, websites, content, visibility, and marketing work better together. Each capability below strengthens the others.",
+    "groups": [
+      {
+        "label": "BRAND & CREATIVE",
+        "heading": "Make it recognizable.",
+        "items": [
+          {
+            "title": "Branding & Visual Identity",
+            "description": "Branding is more than a logo. It is the foundation of how your business presents itself, communicates, and is remembered.",
+            "bullets": [
+              "Brand strategy",
+              "Logo & identity",
+              "Brand guidelines",
+              "Brand evolution"
+            ]
+          },
+          {
+            "title": "Graphic Design & Creative Assets",
+            "description": "Consistent, high-quality visual communication across every place your brand shows up.",
+            "bullets": [
+              "Marketing collateral",
+              "Ad creatives",
+              "Presentations",
+              "Campaign graphics"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "DIGITAL EXPERIENCE",
+        "heading": "Make it work.",
+        "items": [
+          {
+            "title": "Web Design & Development",
+            "description": "Websites that act as meaningful business tools, not just attractive digital brochures.",
+            "bullets": [
+              "Website strategy",
+              "Custom design & build",
+              "Landing pages",
+              "Redesign & optimization"
+            ]
+          },
+          {
+            "title": "Social Media & Content",
+            "description": "Social presence as part of a larger communication and brand experience, not a separate task.",
+            "bullets": [
+              "Social strategy",
+              "Content planning",
+              "Creative content",
+              "Social design"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "GROWTH & STRATEGY",
+        "heading": "Make it grow.",
+        "items": [
+          {
+            "title": "Digital Marketing & Strategy",
+            "description": "Clear planning that connects your campaigns and channels to real business goals.",
+            "bullets": [
+              "Marketing strategy",
+              "Campaign planning",
+              "Digital presence",
+              "Performance improvement"
+            ]
+          },
+          {
+            "title": "SEO & Digital Visibility",
+            "description": "Sustainable, long-term visibility built on technical care and useful content.",
+            "bullets": [
+              "On-page SEO",
+              "Technical SEO",
+              "Search visibility",
+              "Organic growth"
+            ]
+          }
+        ]
+      }
+    ],
+    "closing": "Strategy guides the brand. The brand shapes the website. The website supports the content, the visibility, and the growth.",
+    "button": "Talk through your needs"
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "title": "A clear process. A true partnership.",
+    "description": "Transparent communication from the first call to launch, and a relationship that continues long after.",
+    "steps": [
+      {
+        "title": "Listen",
+        "description": "We learn your business, your customers, and what you want to achieve."
+      },
+      {
+        "title": "Strategize",
+        "description": "We define direction, priorities, and a plan that connects creative to outcomes."
+      },
+      {
+        "title": "Create",
+        "description": "We design and build with care, refining together until every detail is right."
+      },
+      {
+        "title": "Grow",
+        "description": "We launch, learn, and keep improving as your business evolves."
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Who we serve",
+    "title": "Built for businesses ready to look the part.",
+    "description": "We partner with established small and mid-sized businesses across the United States whose quality has outgrown their brand and digital presence.",
+    "points": [
+      "Your brand no longer reflects the quality of your work",
+      "Your website doesn’t communicate your value",
+      "Your marketing and social channels feel disconnected",
+      "You want a reliable creative and strategic partner, not a one-off vendor",
+      "You see branding and digital presence as an investment"
+    ]
+  },
+  "contact": {
+    "eyebrow": "Let’s talk",
+    "title": "Start a conversation.",
+    "description": "Tell us a little about your business and what you’d like to improve. We’ll respond thoughtfully and personally.",
+    "email": "hello@weare5loaves.com",
+    "button": "Send message →"
+  }
+}

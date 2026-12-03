@@ -232,7 +232,7 @@ h2{margin:18px 0 20px}
 
 <script>
 // Replace once weare5loaves.com is registered and email is set up.
-const CONTACT_EMAIL="hello@weare5loaves.com";
+let CONTACT_EMAIL="hello@weare5loaves.com";
 document.getElementById("y").textContent=new Date().getFullYear();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";io.observe(el)});
@@ -240,6 +240,117 @@ document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();
 const d=new FormData(e.target),b=`Name: ${d.get("name")}\nBusiness: ${d.get("biz")}\nWebsite: ${d.get("site")}\nInterested in: ${d.get("need")}\n\n${d.get("msg")}`;
 location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("New inquiry from "+d.get("name"))}&body=${encodeURIComponent(b)}`;
 document.getElementById("note").textContent="Opening your email app. Thank you for reaching out."});
+</script>
+\n<script>
+(async function loadEditableSiteContent(){
+  const put = (selector, value, root=document) => {
+    const el = root.querySelector(selector);
+    if (el && typeof value === "string") el.textContent = value;
+  };
+  const putMany = (selector, values, root=document) => {
+    const els = root.querySelectorAll(selector);
+    (values || []).forEach((value, i) => {
+      if (els[i] && typeof value === "string") els[i].textContent = value;
+    });
+  };
+  try {
+    const response = await fetch("/content/site.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not load content/site.json");
+    const c = await response.json();
+    if (c.seo) {
+      if (c.seo.title) document.title = c.seo.title;
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta && c.seo.description) meta.setAttribute("content", c.seo.description);
+    }
+    if (c.hero) {
+      put("main > .hero .eyebrow", c.hero.eyebrow);
+
+      // Preserve the original emphasized word styling without injecting HTML.
+      const heroTitle = document.querySelector("main > .hero h1");
+      if (heroTitle && typeof c.hero.title === "string") {
+        const emphasizedWord = "Strategic";
+        const index = c.hero.title.indexOf(emphasizedWord);
+        if (index >= 0) {
+          const emphasis = document.createElement("em");
+          emphasis.textContent = emphasizedWord;
+          heroTitle.replaceChildren(
+            document.createTextNode(c.hero.title.slice(0, index)),
+            emphasis,
+            document.createTextNode(c.hero.title.slice(index + emphasizedWord.length))
+          );
+        } else {
+          heroTitle.textContent = c.hero.title;
+        }
+      }
+
+      // The hero description is a plain paragraph in the current design.
+      put("main > .hero p", c.hero.description);
+
+      const heroButton = document.querySelector("main > .hero .cta .btn:not(.ghost)");
+      if (heroButton && typeof c.hero.button === "string") {
+        heroButton.textContent = c.hero.button + " →";
+      }
+    }
+    if (c.approach) {
+      const root = document.querySelector("#approach");
+      put(".eyebrow", c.approach.eyebrow, root);
+      put("h2", c.approach.title, root);
+      put("p.lead", c.approach.description, root);
+      (c.approach.principles || []).forEach((item, i) => {
+        const card = root.querySelectorAll(".principles > div")[i];
+        if (!card) return;
+        put("h3", item.title, card); put("p", item.description, card);
+      });
+    }
+    if (c.services) {
+      const root = document.querySelector("#services");
+      put(".eyebrow", c.services.eyebrow, root);
+      put("h2", c.services.title, root);
+      put("p.lead", c.services.description, root);
+      (c.services.groups || []).forEach((group, i) => {
+        const card = root.querySelectorAll(".caps > .cap")[i];
+        if (!card) return;
+        put(".num", group.label, card); put("h3", group.heading, card);
+        (group.items || []).forEach((item, j) => {
+          const service = card.querySelectorAll(".svc")[j];
+          if (!service) return;
+          put("h4", item.title, service); put("p", item.description, service);
+          putMany("li", item.bullets, service);
+        });
+      });
+      put(".cohesive p", c.services.closing, root);
+      put(".cohesive .btn", c.services.button, root);
+    }
+    if (c.process) {
+      const root = document.querySelector("#process");
+      put(".eyebrow", c.process.eyebrow, root);
+      put("h2", c.process.title, root);
+      put("p.lead", c.process.description, root);
+      (c.process.steps || []).forEach((item, i) => {
+        const step = root.querySelectorAll(".steps > .step")[i];
+        if (!step) return;
+        put("h3", item.title, step); put("p", item.description, step);
+      });
+    }
+    if (c.audience) {
+      const root = document.querySelector("#clients");
+      put(".eyebrow", c.audience.eyebrow, root);
+      put("h2", c.audience.title, root);
+      put("p.lead", c.audience.description, root);
+      putMany(".checks li", c.audience.points, root);
+    }
+    if (c.contact) {
+      const root = document.querySelector("#contact");
+      put(".eyebrow", c.contact.eyebrow, root);
+      put("h2", c.contact.title, root);
+      put("p.lead", c.contact.description, root);
+      if (c.contact.email) CONTACT_EMAIL = c.contact.email;
+      if (c.contact.button) put("button[type=submit]", c.contact.button, root);
+    }
+  } catch (error) {
+    console.warn("5Loaves editable content was not loaded. The default HTML content remains visible.", error);
+  }
+})();
 </script>
 </body>
 </html>
